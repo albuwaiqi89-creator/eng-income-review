@@ -30,3 +30,10 @@ to 2026-09-20 per the same rule; attempt timestamp aligned; note recorded on
 the event row. Original CORRECTED file preserved unchanged. No effect on
 Event_Sequence, Canonical_Mapping, classification, or reconciliations
 (date is informational; sequence governs).
+
+DEF-C21 (explicit record): TX-231 Event_Date previous 2026-03-02 -> new
+2026-09-20; ATT-231 timestamp aligned to 2026-09-20. Reason: generation rule
+2026-02-01 + Event_Sequence days; TX-231 date was hardcoded in defect seed.
+Previous workbook Stage-C-Measurement-CORRECTED.xlsx preserved unchanged,
+SHA-256 f4fd66c8d812ab472ec546ed4dffef574114a533bdd019d1763b2a8c52a57562.
+No other data or formulas changed.
