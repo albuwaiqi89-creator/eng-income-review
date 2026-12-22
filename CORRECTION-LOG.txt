@@ -1,0 +1,23 @@
+STAGE C CORRECTION LOG (formal tests T1-T23 NOT EXECUTED)
+1. Integrity_Hold: source field Measurement_Register.Integrity_Hold_Flag (col M);
+   classification formula checks it first: Integrity_Hold > Invalid > stage-based.
+   Held records classify Integrity_Hold, so SUMIF/COUNTIF Current/Pending totals
+   exclude them by construction.
+2. Transaction_Attempts: baseline build seeded one row; corrected workbook records
+   one Committed attempt per Stage_History transaction (TX-1..TX-231) plus a
+   Rolled_Back demonstration attempt with no history events appended. Capacity 600
+   monitored in Audit_Status; exhaustion -> INCOMPLETE AUDIT and transactions blocked
+   (no commit without attempt record, per DEF-C19).
+3. Audit_Status monitors all five capacities (Register 600, History 1200,
+   Current_View 400, Exceptions 400, Attempts 600).
+4. Current_View Pending_Revision implemented: blank when Pending_Count=0, else
+   highest pending revision; Pending_Count/Amount aggregate all pending.
+5. QA_Summary Blank_Amount_Count and NonNumeric_Amount_Count separate; monetary
+   SUM ignores blank/text, no invented values.
+6. Canonical_Mapping sheet added; no recovery required in baseline (no duplicate/
+   missing sequence). TX-231 is the final synthetic committed event; its date is
+   generated sequentially (2026-02-01 + sequence days) — no discrepancy in order;
+   Event_Sequence governs. Original events unchanged.
+7. ITM-901 missing initial event: classified Invalid, in Exceptions, corrective
+   action in Change_Log as Proposed — pending owner approval only.
+No technical acceptance claimed. Stage A/B unchanged.

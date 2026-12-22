@@ -1,0 +1,653 @@
+FILE: Stage-C-Measurement-CORRECTED.xlsx
+
+=== SHEET: Read_Me ===
+Stage C — Measurement Stages (BUILD ONLY; formal tests T1-T23 NOT EXECUTED)
+Synthetic data only. Plan v4 + DEF-C17..C20 addenda. Excel Desktop/Mac/Google Sheets: NOT TESTED.
+Excel atomicity is a logical simulation, not database-grade guarantees.
+Classification precedence: Integrity_Hold > Invalid > stage-based (C13/C20).
+Capacities: Register 600, History 1200, Current_View 400, Exceptions 400, Attempts 600; manual extension.
+
+=== SHEET: Measurement_Register ===
+Item_ID	Revision_No	Project	Contractor	Measurement_Date	Qty	Rate	Amount_OMR	Source_Ref	Key	Latest_Stage	Classification	Integrity_Hold_Flag
+ITM-001	1	Falcon Technical	Contractor B	2026-01-14 00:00:00	462.808	75.991	35169.243	SRC-001-1	=A2&"|"&B2 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A2)*(Stage_History!$D$2:$D$232=B2)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M2="Yes","Integrity_Hold",IF(OR(K2="",H2="",NOT(ISNUMBER(H2)),H2<0),"Invalid",IF(K2="Approved","Current",IF(K2="Superseded","Historical",IF(K2="Rejected","Rejected","Pending"))))) => None	No
+ITM-002	1	Desert Rose	Contractor C	2026-01-17 00:00:00	446.755	8.517	3805.012	SRC-002-1	=A3&"|"&B3 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A3)*(Stage_History!$D$2:$D$232=B3)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M3="Yes","Integrity_Hold",IF(OR(K3="",H3="",NOT(ISNUMBER(H3)),H3<0),"Invalid",IF(K3="Approved","Current",IF(K3="Superseded","Historical",IF(K3="Rejected","Rejected","Pending"))))) => None	No
+ITM-003	1	Palm Oasis	Contractor D	2026-01-20 00:00:00	298.053	35.052	10447.354	SRC-003-1	=A4&"|"&B4 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A4)*(Stage_History!$D$2:$D$232=B4)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M4="Yes","Integrity_Hold",IF(OR(K4="",H4="",NOT(ISNUMBER(H4)),H4<0),"Invalid",IF(K4="Approved","Current",IF(K4="Superseded","Historical",IF(K4="Rejected","Rejected","Pending"))))) => None	No
+ITM-003	2	Palm Oasis	Contractor D	2026-01-30 00:00:00	267.394	12.164	3252.581	SRC-003-2	=A5&"|"&B5 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A5)*(Stage_History!$D$2:$D$232=B5)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M5="Yes","Integrity_Hold",IF(OR(K5="",H5="",NOT(ISNUMBER(H5)),H5<0),"Invalid",IF(K5="Approved","Current",IF(K5="Superseded","Historical",IF(K5="Rejected","Rejected","Pending"))))) => None	No
+ITM-004	1	Harbour Works	Contractor E	2026-01-23 00:00:00	100.039	36.677	3669.13	SRC-004-1	=A6&"|"&B6 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A6)*(Stage_History!$D$2:$D$232=B6)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M6="Yes","Integrity_Hold",IF(OR(K6="",H6="",NOT(ISNUMBER(H6)),H6<0),"Invalid",IF(K6="Approved","Current",IF(K6="Superseded","Historical",IF(K6="Rejected","Rejected","Pending"))))) => None	No
+ITM-005	1	Falcon Technical	Contractor A	2026-01-26 00:00:00	114.414	37.493	4289.724	SRC-005-1	=A7&"|"&B7 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A7)*(Stage_History!$D$2:$D$232=B7)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M7="Yes","Integrity_Hold",IF(OR(K7="",H7="",NOT(ISNUMBER(H7)),H7<0),"Invalid",IF(K7="Approved","Current",IF(K7="Superseded","Historical",IF(K7="Rejected","Rejected","Pending"))))) => None	No
+ITM-006	1	Desert Rose	Contractor B	2026-01-29 00:00:00	17.26	8.69	149.989	SRC-006-1	=A8&"|"&B8 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A8)*(Stage_History!$D$2:$D$232=B8)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M8="Yes","Integrity_Hold",IF(OR(K8="",H8="",NOT(ISNUMBER(H8)),H8<0),"Invalid",IF(K8="Approved","Current",IF(K8="Superseded","Historical",IF(K8="Rejected","Rejected","Pending"))))) => None	No
+ITM-006	2	Desert Rose	Contractor B	2026-02-08 00:00:00	356.454	34.857	12424.917	SRC-006-2	=A9&"|"&B9 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A9)*(Stage_History!$D$2:$D$232=B9)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M9="Yes","Integrity_Hold",IF(OR(K9="",H9="",NOT(ISNUMBER(H9)),H9<0),"Invalid",IF(K9="Approved","Current",IF(K9="Superseded","Historical",IF(K9="Rejected","Rejected","Pending"))))) => None	No
+ITM-007	1	Palm Oasis	Contractor C	2026-02-01 00:00:00	258.754	59.268	15335.832	SRC-007-1	=A10&"|"&B10 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A10)*(Stage_History!$D$2:$D$232=B10)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M10="Yes","Integrity_Hold",IF(OR(K10="",H10="",NOT(ISNUMBER(H10)),H10<0),"Invalid",IF(K10="Approved","Current",IF(K10="Superseded","Historical",IF(K10="Rejected","Rejected","Pending"))))) => None	No
+ITM-007	2	Palm Oasis	Contractor C	2026-02-11 00:00:00	182.703	6.489	1185.56	SRC-007-2	=A11&"|"&B11 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A11)*(Stage_History!$D$2:$D$232=B11)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M11="Yes","Integrity_Hold",IF(OR(K11="",H11="",NOT(ISNUMBER(H11)),H11<0),"Invalid",IF(K11="Approved","Current",IF(K11="Superseded","Historical",IF(K11="Rejected","Rejected","Pending"))))) => None	No
+ITM-008	1	Harbour Works	Contractor D	2026-02-04 00:00:00	392.636	47.952	18827.681	SRC-008-1	=A12&"|"&B12 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A12)*(Stage_History!$D$2:$D$232=B12)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M12="Yes","Integrity_Hold",IF(OR(K12="",H12="",NOT(ISNUMBER(H12)),H12<0),"Invalid",IF(K12="Approved","Current",IF(K12="Superseded","Historical",IF(K12="Rejected","Rejected","Pending"))))) => None	No
+ITM-009	1	Falcon Technical	Contractor E	2026-02-07 00:00:00	330.667	50.437	16677.851	SRC-009-1	=A13&"|"&B13 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A13)*(Stage_History!$D$2:$D$232=B13)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M13="Yes","Integrity_Hold",IF(OR(K13="",H13="",NOT(ISNUMBER(H13)),H13<0),"Invalid",IF(K13="Approved","Current",IF(K13="Superseded","Historical",IF(K13="Rejected","Rejected","Pending"))))) => None	No
+ITM-009	2	Falcon Technical	Contractor E	2026-02-17 00:00:00	485.514	30.298	14710.103	SRC-009-2	=A14&"|"&B14 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A14)*(Stage_History!$D$2:$D$232=B14)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M14="Yes","Integrity_Hold",IF(OR(K14="",H14="",NOT(ISNUMBER(H14)),H14<0),"Invalid",IF(K14="Approved","Current",IF(K14="Superseded","Historical",IF(K14="Rejected","Rejected","Pending"))))) => None	No
+ITM-010	1	Desert Rose	Contractor A	2026-02-10 00:00:00	381.094	30.757	11721.308	SRC-010-1	=A15&"|"&B15 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A15)*(Stage_History!$D$2:$D$232=B15)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M15="Yes","Integrity_Hold",IF(OR(K15="",H15="",NOT(ISNUMBER(H15)),H15<0),"Invalid",IF(K15="Approved","Current",IF(K15="Superseded","Historical",IF(K15="Rejected","Rejected","Pending"))))) => None	No
+ITM-011	1	Palm Oasis	Contractor B	2026-02-13 00:00:00	288.163	53.522	15423.06	SRC-011-1	=A16&"|"&B16 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A16)*(Stage_History!$D$2:$D$232=B16)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M16="Yes","Integrity_Hold",IF(OR(K16="",H16="",NOT(ISNUMBER(H16)),H16<0),"Invalid",IF(K16="Approved","Current",IF(K16="Superseded","Historical",IF(K16="Rejected","Rejected","Pending"))))) => None	No
+ITM-012	1	Harbour Works	Contractor C	2026-02-16 00:00:00	160.624	8.687	1395.341	SRC-012-1	=A17&"|"&B17 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A17)*(Stage_History!$D$2:$D$232=B17)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M17="Yes","Integrity_Hold",IF(OR(K17="",H17="",NOT(ISNUMBER(H17)),H17<0),"Invalid",IF(K17="Approved","Current",IF(K17="Superseded","Historical",IF(K17="Rejected","Rejected","Pending"))))) => None	No
+ITM-012	2	Harbour Works	Contractor C	2026-02-26 00:00:00	239.663	57.997	13899.735	SRC-012-2	=A18&"|"&B18 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A18)*(Stage_History!$D$2:$D$232=B18)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M18="Yes","Integrity_Hold",IF(OR(K18="",H18="",NOT(ISNUMBER(H18)),H18<0),"Invalid",IF(K18="Approved","Current",IF(K18="Superseded","Historical",IF(K18="Rejected","Rejected","Pending"))))) => None	No
+ITM-013	1	Falcon Technical	Contractor D	2026-02-19 00:00:00	297.352	36.901	10972.586	SRC-013-1	=A19&"|"&B19 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A19)*(Stage_History!$D$2:$D$232=B19)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M19="Yes","Integrity_Hold",IF(OR(K19="",H19="",NOT(ISNUMBER(H19)),H19<0),"Invalid",IF(K19="Approved","Current",IF(K19="Superseded","Historical",IF(K19="Rejected","Rejected","Pending"))))) => None	No
+ITM-014	1	Desert Rose	Contractor E	2026-02-22 00:00:00	322.977	16.198	5231.581	SRC-014-1	=A20&"|"&B20 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A20)*(Stage_History!$D$2:$D$232=B20)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M20="Yes","Integrity_Hold",IF(OR(K20="",H20="",NOT(ISNUMBER(H20)),H20<0),"Invalid",IF(K20="Approved","Current",IF(K20="Superseded","Historical",IF(K20="Rejected","Rejected","Pending"))))) => None	No
+ITM-014	2	Desert Rose	Contractor E	2026-03-04 00:00:00	93.377	27.226	2542.282	SRC-014-2	=A21&"|"&B21 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A21)*(Stage_History!$D$2:$D$232=B21)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M21="Yes","Integrity_Hold",IF(OR(K21="",H21="",NOT(ISNUMBER(H21)),H21<0),"Invalid",IF(K21="Approved","Current",IF(K21="Superseded","Historical",IF(K21="Rejected","Rejected","Pending"))))) => None	No
+ITM-015	1	Palm Oasis	Contractor A	2026-02-25 00:00:00	408.857	17.257	7055.645	SRC-015-1	=A22&"|"&B22 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A22)*(Stage_History!$D$2:$D$232=B22)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M22="Yes","Integrity_Hold",IF(OR(K22="",H22="",NOT(ISNUMBER(H22)),H22<0),"Invalid",IF(K22="Approved","Current",IF(K22="Superseded","Historical",IF(K22="Rejected","Rejected","Pending"))))) => None	No
+ITM-015	2	Palm Oasis	Contractor A	2026-03-07 00:00:00	61.579	9.691	596.762	SRC-015-2	=A23&"|"&B23 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A23)*(Stage_History!$D$2:$D$232=B23)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M23="Yes","Integrity_Hold",IF(OR(K23="",H23="",NOT(ISNUMBER(H23)),H23<0),"Invalid",IF(K23="Approved","Current",IF(K23="Superseded","Historical",IF(K23="Rejected","Rejected","Pending"))))) => None	No
+ITM-016	1	Harbour Works	Contractor B	2026-02-28 00:00:00	24.272	23.494	570.246	SRC-016-1	=A24&"|"&B24 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A24)*(Stage_History!$D$2:$D$232=B24)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M24="Yes","Integrity_Hold",IF(OR(K24="",H24="",NOT(ISNUMBER(H24)),H24<0),"Invalid",IF(K24="Approved","Current",IF(K24="Superseded","Historical",IF(K24="Rejected","Rejected","Pending"))))) => None	No
+ITM-017	1	Falcon Technical	Contractor C	2026-03-03 00:00:00	288.547	66.012	19047.565	SRC-017-1	=A25&"|"&B25 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A25)*(Stage_History!$D$2:$D$232=B25)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M25="Yes","Integrity_Hold",IF(OR(K25="",H25="",NOT(ISNUMBER(H25)),H25<0),"Invalid",IF(K25="Approved","Current",IF(K25="Superseded","Historical",IF(K25="Rejected","Rejected","Pending"))))) => None	No
+ITM-018	1	Desert Rose	Contractor D	2026-03-06 00:00:00	168.748	30.833	5203.007	SRC-018-1	=A26&"|"&B26 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A26)*(Stage_History!$D$2:$D$232=B26)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M26="Yes","Integrity_Hold",IF(OR(K26="",H26="",NOT(ISNUMBER(H26)),H26<0),"Invalid",IF(K26="Approved","Current",IF(K26="Superseded","Historical",IF(K26="Rejected","Rejected","Pending"))))) => None	No
+ITM-018	2	Desert Rose	Contractor D	2026-03-16 00:00:00	147.8	25.773	3809.249	SRC-018-2	=A27&"|"&B27 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A27)*(Stage_History!$D$2:$D$232=B27)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M27="Yes","Integrity_Hold",IF(OR(K27="",H27="",NOT(ISNUMBER(H27)),H27<0),"Invalid",IF(K27="Approved","Current",IF(K27="Superseded","Historical",IF(K27="Rejected","Rejected","Pending"))))) => None	No
+ITM-019	1	Palm Oasis	Contractor E	2026-03-09 00:00:00	389.903	44.821	17475.842	SRC-019-1	=A28&"|"&B28 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A28)*(Stage_History!$D$2:$D$232=B28)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M28="Yes","Integrity_Hold",IF(OR(K28="",H28="",NOT(ISNUMBER(H28)),H28<0),"Invalid",IF(K28="Approved","Current",IF(K28="Superseded","Historical",IF(K28="Rejected","Rejected","Pending"))))) => None	No
+ITM-020	1	Harbour Works	Contractor A	2026-03-12 00:00:00	132.917	10.356	1376.488	SRC-020-1	=A29&"|"&B29 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A29)*(Stage_History!$D$2:$D$232=B29)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M29="Yes","Integrity_Hold",IF(OR(K29="",H29="",NOT(ISNUMBER(H29)),H29<0),"Invalid",IF(K29="Approved","Current",IF(K29="Superseded","Historical",IF(K29="Rejected","Rejected","Pending"))))) => None	No
+ITM-021	1	Falcon Technical	Contractor B	2026-03-15 00:00:00	392.985	57.157	22461.844	SRC-021-1	=A30&"|"&B30 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A30)*(Stage_History!$D$2:$D$232=B30)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M30="Yes","Integrity_Hold",IF(OR(K30="",H30="",NOT(ISNUMBER(H30)),H30<0),"Invalid",IF(K30="Approved","Current",IF(K30="Superseded","Historical",IF(K30="Rejected","Rejected","Pending"))))) => None	No
+ITM-021	2	Falcon Technical	Contractor B	2026-03-25 00:00:00	415.14	20.566	8537.769	SRC-021-2	=A31&"|"&B31 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A31)*(Stage_History!$D$2:$D$232=B31)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M31="Yes","Integrity_Hold",IF(OR(K31="",H31="",NOT(ISNUMBER(H31)),H31<0),"Invalid",IF(K31="Approved","Current",IF(K31="Superseded","Historical",IF(K31="Rejected","Rejected","Pending"))))) => None	No
+ITM-021	3	Falcon Technical	Contractor B	2026-04-04 00:00:00	275.012	73.662	20257.934	SRC-021-3	=A32&"|"&B32 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A32)*(Stage_History!$D$2:$D$232=B32)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M32="Yes","Integrity_Hold",IF(OR(K32="",H32="",NOT(ISNUMBER(H32)),H32<0),"Invalid",IF(K32="Approved","Current",IF(K32="Superseded","Historical",IF(K32="Rejected","Rejected","Pending"))))) => None	No
+ITM-022	1	Desert Rose	Contractor C	2026-03-18 00:00:00	298.384	75.746	22601.394	SRC-022-1	=A33&"|"&B33 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A33)*(Stage_History!$D$2:$D$232=B33)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M33="Yes","Integrity_Hold",IF(OR(K33="",H33="",NOT(ISNUMBER(H33)),H33<0),"Invalid",IF(K33="Approved","Current",IF(K33="Superseded","Historical",IF(K33="Rejected","Rejected","Pending"))))) => None	No
+ITM-023	1	Palm Oasis	Contractor D	2026-03-21 00:00:00	87.794	78.051	6852.409	SRC-023-1	=A34&"|"&B34 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A34)*(Stage_History!$D$2:$D$232=B34)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M34="Yes","Integrity_Hold",IF(OR(K34="",H34="",NOT(ISNUMBER(H34)),H34<0),"Invalid",IF(K34="Approved","Current",IF(K34="Superseded","Historical",IF(K34="Rejected","Rejected","Pending"))))) => None	No
+ITM-024	1	Harbour Works	Contractor E	2026-03-24 00:00:00	32.68	34.465	1126.316	SRC-024-1	=A35&"|"&B35 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A35)*(Stage_History!$D$2:$D$232=B35)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M35="Yes","Integrity_Hold",IF(OR(K35="",H35="",NOT(ISNUMBER(H35)),H35<0),"Invalid",IF(K35="Approved","Current",IF(K35="Superseded","Historical",IF(K35="Rejected","Rejected","Pending"))))) => None	No
+ITM-024	2	Harbour Works	Contractor E	2026-04-03 00:00:00	16.565	65.146	1079.143	SRC-024-2	=A36&"|"&B36 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A36)*(Stage_History!$D$2:$D$232=B36)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M36="Yes","Integrity_Hold",IF(OR(K36="",H36="",NOT(ISNUMBER(H36)),H36<0),"Invalid",IF(K36="Approved","Current",IF(K36="Superseded","Historical",IF(K36="Rejected","Rejected","Pending"))))) => None	No
+ITM-025	1	Falcon Technical	Contractor A	2026-03-27 00:00:00	345.167	77.951	26906.113	SRC-025-1	=A37&"|"&B37 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A37)*(Stage_History!$D$2:$D$232=B37)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M37="Yes","Integrity_Hold",IF(OR(K37="",H37="",NOT(ISNUMBER(H37)),H37<0),"Invalid",IF(K37="Approved","Current",IF(K37="Superseded","Historical",IF(K37="Rejected","Rejected","Pending"))))) => None	No
+ITM-026	1	Desert Rose	Contractor B	2026-03-30 00:00:00	403.457	76.009	30666.363	SRC-026-1	=A38&"|"&B38 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A38)*(Stage_History!$D$2:$D$232=B38)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M38="Yes","Integrity_Hold",IF(OR(K38="",H38="",NOT(ISNUMBER(H38)),H38<0),"Invalid",IF(K38="Approved","Current",IF(K38="Superseded","Historical",IF(K38="Rejected","Rejected","Pending"))))) => None	No
+ITM-027	1	Palm Oasis	Contractor C	2026-04-02 00:00:00	271.605	79.081	21478.795	SRC-027-1	=A39&"|"&B39 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A39)*(Stage_History!$D$2:$D$232=B39)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M39="Yes","Integrity_Hold",IF(OR(K39="",H39="",NOT(ISNUMBER(H39)),H39<0),"Invalid",IF(K39="Approved","Current",IF(K39="Superseded","Historical",IF(K39="Rejected","Rejected","Pending"))))) => None	No
+ITM-027	2	Palm Oasis	Contractor C	2026-04-12 00:00:00	375.762	28.999	10896.722	SRC-027-2	=A40&"|"&B40 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A40)*(Stage_History!$D$2:$D$232=B40)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M40="Yes","Integrity_Hold",IF(OR(K40="",H40="",NOT(ISNUMBER(H40)),H40<0),"Invalid",IF(K40="Approved","Current",IF(K40="Superseded","Historical",IF(K40="Rejected","Rejected","Pending"))))) => None	No
+ITM-028	1	Harbour Works	Contractor D	2026-04-05 00:00:00	487.324	31.406	15304.898	SRC-028-1	=A41&"|"&B41 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A41)*(Stage_History!$D$2:$D$232=B41)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M41="Yes","Integrity_Hold",IF(OR(K41="",H41="",NOT(ISNUMBER(H41)),H41<0),"Invalid",IF(K41="Approved","Current",IF(K41="Superseded","Historical",IF(K41="Rejected","Rejected","Pending"))))) => None	No
+ITM-028	2	Harbour Works	Contractor D	2026-04-15 00:00:00	100.69	7.918	797.263	SRC-028-2	=A42&"|"&B42 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A42)*(Stage_History!$D$2:$D$232=B42)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M42="Yes","Integrity_Hold",IF(OR(K42="",H42="",NOT(ISNUMBER(H42)),H42<0),"Invalid",IF(K42="Approved","Current",IF(K42="Superseded","Historical",IF(K42="Rejected","Rejected","Pending"))))) => None	No
+ITM-029	1	Falcon Technical	Contractor E	2026-04-08 00:00:00	235.649	17.338	4085.682	SRC-029-1	=A43&"|"&B43 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A43)*(Stage_History!$D$2:$D$232=B43)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M43="Yes","Integrity_Hold",IF(OR(K43="",H43="",NOT(ISNUMBER(H43)),H43<0),"Invalid",IF(K43="Approved","Current",IF(K43="Superseded","Historical",IF(K43="Rejected","Rejected","Pending"))))) => None	No
+ITM-030	1	Desert Rose	Contractor A	2026-04-11 00:00:00	467.121	76.135	35564.257	SRC-030-1	=A44&"|"&B44 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A44)*(Stage_History!$D$2:$D$232=B44)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M44="Yes","Integrity_Hold",IF(OR(K44="",H44="",NOT(ISNUMBER(H44)),H44<0),"Invalid",IF(K44="Approved","Current",IF(K44="Superseded","Historical",IF(K44="Rejected","Rejected","Pending"))))) => None	No
+ITM-030	2	Desert Rose	Contractor A	2026-04-21 00:00:00	111.896	10.073	1127.128	SRC-030-2	=A45&"|"&B45 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A45)*(Stage_History!$D$2:$D$232=B45)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M45="Yes","Integrity_Hold",IF(OR(K45="",H45="",NOT(ISNUMBER(H45)),H45<0),"Invalid",IF(K45="Approved","Current",IF(K45="Superseded","Historical",IF(K45="Rejected","Rejected","Pending"))))) => None	No
+ITM-031	1	Palm Oasis	Contractor B	2026-04-14 00:00:00	266.84	15.235	4065.307	SRC-031-1	=A46&"|"&B46 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A46)*(Stage_History!$D$2:$D$232=B46)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M46="Yes","Integrity_Hold",IF(OR(K46="",H46="",NOT(ISNUMBER(H46)),H46<0),"Invalid",IF(K46="Approved","Current",IF(K46="Superseded","Historical",IF(K46="Rejected","Rejected","Pending"))))) => None	No
+ITM-032	1	Harbour Works	Contractor C	2026-04-17 00:00:00	274.106	65.402	17927.081	SRC-032-1	=A47&"|"&B47 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A47)*(Stage_History!$D$2:$D$232=B47)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M47="Yes","Integrity_Hold",IF(OR(K47="",H47="",NOT(ISNUMBER(H47)),H47<0),"Invalid",IF(K47="Approved","Current",IF(K47="Superseded","Historical",IF(K47="Rejected","Rejected","Pending"))))) => None	No
+ITM-033	1	Falcon Technical	Contractor D	2026-04-20 00:00:00	130.266	34.897	4545.893	SRC-033-1	=A48&"|"&B48 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A48)*(Stage_History!$D$2:$D$232=B48)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M48="Yes","Integrity_Hold",IF(OR(K48="",H48="",NOT(ISNUMBER(H48)),H48<0),"Invalid",IF(K48="Approved","Current",IF(K48="Superseded","Historical",IF(K48="Rejected","Rejected","Pending"))))) => None	No
+ITM-033	2	Falcon Technical	Contractor D	2026-04-30 00:00:00	450.931	36.686	16542.855	SRC-033-2	=A49&"|"&B49 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A49)*(Stage_History!$D$2:$D$232=B49)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M49="Yes","Integrity_Hold",IF(OR(K49="",H49="",NOT(ISNUMBER(H49)),H49<0),"Invalid",IF(K49="Approved","Current",IF(K49="Superseded","Historical",IF(K49="Rejected","Rejected","Pending"))))) => None	No
+ITM-034	1	Desert Rose	Contractor E	2026-04-23 00:00:00	174.674	71.602	12507.008	SRC-034-1	=A50&"|"&B50 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A50)*(Stage_History!$D$2:$D$232=B50)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M50="Yes","Integrity_Hold",IF(OR(K50="",H50="",NOT(ISNUMBER(H50)),H50<0),"Invalid",IF(K50="Approved","Current",IF(K50="Superseded","Historical",IF(K50="Rejected","Rejected","Pending"))))) => None	No
+ITM-035	1	Palm Oasis	Contractor A	2026-04-26 00:00:00	407.809	71.824	29290.474	SRC-035-1	=A51&"|"&B51 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A51)*(Stage_History!$D$2:$D$232=B51)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M51="Yes","Integrity_Hold",IF(OR(K51="",H51="",NOT(ISNUMBER(H51)),H51<0),"Invalid",IF(K51="Approved","Current",IF(K51="Superseded","Historical",IF(K51="Rejected","Rejected","Pending"))))) => None	No
+ITM-035	2	Palm Oasis	Contractor A	2026-05-06 00:00:00	345.433	34.185	11808.627	SRC-035-2	=A52&"|"&B52 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A52)*(Stage_History!$D$2:$D$232=B52)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M52="Yes","Integrity_Hold",IF(OR(K52="",H52="",NOT(ISNUMBER(H52)),H52<0),"Invalid",IF(K52="Approved","Current",IF(K52="Superseded","Historical",IF(K52="Rejected","Rejected","Pending"))))) => None	No
+ITM-036	1	Harbour Works	Contractor B	2026-04-29 00:00:00	348.046	66.726	23223.717	SRC-036-1	=A53&"|"&B53 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A53)*(Stage_History!$D$2:$D$232=B53)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M53="Yes","Integrity_Hold",IF(OR(K53="",H53="",NOT(ISNUMBER(H53)),H53<0),"Invalid",IF(K53="Approved","Current",IF(K53="Superseded","Historical",IF(K53="Rejected","Rejected","Pending"))))) => None	No
+ITM-036	2	Harbour Works	Contractor B	2026-05-09 00:00:00	321.559	20.597	6623.151	SRC-036-2	=A54&"|"&B54 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A54)*(Stage_History!$D$2:$D$232=B54)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M54="Yes","Integrity_Hold",IF(OR(K54="",H54="",NOT(ISNUMBER(H54)),H54<0),"Invalid",IF(K54="Approved","Current",IF(K54="Superseded","Historical",IF(K54="Rejected","Rejected","Pending"))))) => None	No
+ITM-037	1	Falcon Technical	Contractor C	2026-05-02 00:00:00	151.15	33.95	5131.543	SRC-037-1	=A55&"|"&B55 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A55)*(Stage_History!$D$2:$D$232=B55)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M55="Yes","Integrity_Hold",IF(OR(K55="",H55="",NOT(ISNUMBER(H55)),H55<0),"Invalid",IF(K55="Approved","Current",IF(K55="Superseded","Historical",IF(K55="Rejected","Rejected","Pending"))))) => None	No
+ITM-038	1	Desert Rose	Contractor D	2026-05-05 00:00:00	386.975	45.453	17589.175	SRC-038-1	=A56&"|"&B56 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A56)*(Stage_History!$D$2:$D$232=B56)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M56="Yes","Integrity_Hold",IF(OR(K56="",H56="",NOT(ISNUMBER(H56)),H56<0),"Invalid",IF(K56="Approved","Current",IF(K56="Superseded","Historical",IF(K56="Rejected","Rejected","Pending"))))) => None	No
+ITM-039	1	Palm Oasis	Contractor E	2026-05-08 00:00:00	277.219	66.47	18426.747	SRC-039-1	=A57&"|"&B57 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A57)*(Stage_History!$D$2:$D$232=B57)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M57="Yes","Integrity_Hold",IF(OR(K57="",H57="",NOT(ISNUMBER(H57)),H57<0),"Invalid",IF(K57="Approved","Current",IF(K57="Superseded","Historical",IF(K57="Rejected","Rejected","Pending"))))) => None	No
+ITM-039	2	Palm Oasis	Contractor E	2026-05-18 00:00:00	58.681	51.237	3006.638	SRC-039-2	=A58&"|"&B58 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A58)*(Stage_History!$D$2:$D$232=B58)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M58="Yes","Integrity_Hold",IF(OR(K58="",H58="",NOT(ISNUMBER(H58)),H58<0),"Invalid",IF(K58="Approved","Current",IF(K58="Superseded","Historical",IF(K58="Rejected","Rejected","Pending"))))) => None	No
+ITM-040	1	Harbour Works	Contractor A	2026-05-11 00:00:00	169.589	45.63	7738.346	SRC-040-1	=A59&"|"&B59 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A59)*(Stage_History!$D$2:$D$232=B59)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M59="Yes","Integrity_Hold",IF(OR(K59="",H59="",NOT(ISNUMBER(H59)),H59<0),"Invalid",IF(K59="Approved","Current",IF(K59="Superseded","Historical",IF(K59="Rejected","Rejected","Pending"))))) => None	No
+ITM-900	1	Harbour Works	Contractor A	2026-03-01 00:00:00	10	5	-50	SRC-900	=A60&"|"&B60 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A60)*(Stage_History!$D$2:$D$232=B60)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M60="Yes","Integrity_Hold",IF(OR(K60="",H60="",NOT(ISNUMBER(H60)),H60<0),"Invalid",IF(K60="Approved","Current",IF(K60="Superseded","Historical",IF(K60="Rejected","Rejected","Pending"))))) => None	No
+ITM-901	1	Falcon Technical	Contractor B	2026-03-01 00:00:00	10	5	50	SRC-901	=A61&"|"&B61 => None	=IFERROR(INDEX(Stage_History!$F$2:$F$232,MATCH(SUMPRODUCT(MAX((Stage_History!$C$2:$C$232=A61)*(Stage_History!$D$2:$D$232=B61)*Stage_History!$A$2:$A$232)),Stage_History!$A$2:$A$232,0)),"") => None	=IF(M61="Yes","Integrity_Hold",IF(OR(K61="",H61="",NOT(ISNUMBER(H61)),H61<0),"Invalid",IF(K61="Approved","Current",IF(K61="Superseded","Historical",IF(K61="Rejected","Rejected","Pending"))))) => None	No
+
+=== SHEET: Stage_History ===
+Event_Sequence	Transaction_ID	Item_ID	Revision_No	From_Stage	To_Stage	Event_Date	Actor	Note
+1	TX-1	ITM-001	1	(none)	Draft	2026-02-02 00:00:00	Eng. Saif	
+2	TX-2	ITM-001	1	Draft	Submitted	2026-02-03 00:00:00	Eng. Saif	
+3	TX-3	ITM-001	1	Submitted	Verified	2026-02-04 00:00:00	Eng. Saif	
+4	TX-4	ITM-001	1	Verified	Approved	2026-02-05 00:00:00	Eng. Saif	
+5	TX-5	ITM-002	1	(none)	Draft	2026-02-06 00:00:00	Eng. Saif	
+6	TX-6	ITM-002	1	Draft	Submitted	2026-02-07 00:00:00	Eng. Saif	
+7	TX-7	ITM-002	1	Submitted	Verified	2026-02-08 00:00:00	Eng. Saif	
+8	TX-8	ITM-002	1	Verified	Approved	2026-02-09 00:00:00	Eng. Saif	
+9	TX-9	ITM-003	1	(none)	Draft	2026-02-10 00:00:00	Eng. Saif	
+10	TX-10	ITM-003	1	Draft	Submitted	2026-02-11 00:00:00	Eng. Saif	
+11	TX-11	ITM-003	1	Submitted	Verified	2026-02-12 00:00:00	Eng. Saif	
+12	TX-12	ITM-003	1	Verified	Approved	2026-02-13 00:00:00	Eng. Saif	
+13	TX-13	ITM-003	1	Approved	Superseded	2026-02-14 00:00:00	Eng. Saif	
+14	TX-14	ITM-003	2	(none)	Draft	2026-02-15 00:00:00	Eng. Saif	
+15	TX-15	ITM-003	2	Draft	Submitted	2026-02-16 00:00:00	Eng. Saif	
+16	TX-16	ITM-003	2	Submitted	Verified	2026-02-17 00:00:00	Eng. Saif	
+17	TX-17	ITM-003	2	Verified	Approved	2026-02-18 00:00:00	Eng. Saif	
+18	TX-18	ITM-004	1	(none)	Draft	2026-02-19 00:00:00	Eng. Saif	
+19	TX-19	ITM-004	1	Draft	Submitted	2026-02-20 00:00:00	Eng. Saif	
+20	TX-20	ITM-005	1	(none)	Draft	2026-02-21 00:00:00	Eng. Saif	
+21	TX-21	ITM-005	1	Draft	Submitted	2026-02-22 00:00:00	Eng. Saif	
+22	TX-22	ITM-005	1	Submitted	Verified	2026-02-23 00:00:00	Eng. Saif	
+23	TX-23	ITM-005	1	Verified	Approved	2026-02-24 00:00:00	Eng. Saif	
+24	TX-24	ITM-006	1	(none)	Draft	2026-02-25 00:00:00	Eng. Saif	
+25	TX-25	ITM-006	1	Draft	Submitted	2026-02-26 00:00:00	Eng. Saif	
+26	TX-26	ITM-006	1	Submitted	Verified	2026-02-27 00:00:00	Eng. Saif	
+27	TX-27	ITM-006	1	Verified	Approved	2026-02-28 00:00:00	Eng. Saif	
+28	TX-28	ITM-006	1	Approved	Superseded	2026-03-01 00:00:00	Eng. Saif	
+29	TX-29	ITM-006	2	(none)	Draft	2026-03-02 00:00:00	Eng. Saif	
+30	TX-30	ITM-006	2	Draft	Submitted	2026-03-03 00:00:00	Eng. Saif	
+31	TX-31	ITM-006	2	Submitted	Verified	2026-03-04 00:00:00	Eng. Saif	
+32	TX-32	ITM-006	2	Verified	Approved	2026-03-05 00:00:00	Eng. Saif	
+33	TX-33	ITM-007	1	(none)	Draft	2026-03-06 00:00:00	Eng. Saif	
+34	TX-34	ITM-007	1	Draft	Submitted	2026-03-07 00:00:00	Eng. Saif	
+35	TX-35	ITM-007	1	Submitted	Verified	2026-03-08 00:00:00	Eng. Saif	
+36	TX-36	ITM-007	1	Verified	Approved	2026-03-09 00:00:00	Eng. Saif	
+37	TX-37	ITM-007	1	Approved	Superseded	2026-03-10 00:00:00	Eng. Saif	
+38	TX-38	ITM-007	2	(none)	Draft	2026-03-11 00:00:00	Eng. Saif	
+39	TX-39	ITM-007	2	Draft	Submitted	2026-03-12 00:00:00	Eng. Saif	
+40	TX-40	ITM-007	2	Submitted	Verified	2026-03-13 00:00:00	Eng. Saif	
+41	TX-41	ITM-007	2	Verified	Approved	2026-03-14 00:00:00	Eng. Saif	
+42	TX-42	ITM-008	1	(none)	Draft	2026-03-15 00:00:00	Eng. Saif	
+43	TX-43	ITM-008	1	Draft	Submitted	2026-03-16 00:00:00	Eng. Saif	
+44	TX-44	ITM-009	1	(none)	Draft	2026-03-17 00:00:00	Eng. Saif	
+45	TX-45	ITM-009	1	Draft	Submitted	2026-03-18 00:00:00	Eng. Saif	
+46	TX-46	ITM-009	1	Submitted	Verified	2026-03-19 00:00:00	Eng. Saif	
+47	TX-47	ITM-009	1	Verified	Approved	2026-03-20 00:00:00	Eng. Saif	
+48	TX-48	ITM-009	1	Approved	Superseded	2026-03-21 00:00:00	Eng. Saif	
+49	TX-49	ITM-009	2	(none)	Draft	2026-03-22 00:00:00	Eng. Saif	
+50	TX-50	ITM-009	2	Draft	Submitted	2026-03-23 00:00:00	Eng. Saif	
+51	TX-51	ITM-009	2	Submitted	Verified	2026-03-24 00:00:00	Eng. Saif	
+52	TX-52	ITM-009	2	Verified	Approved	2026-03-25 00:00:00	Eng. Saif	
+53	TX-53	ITM-010	1	(none)	Draft	2026-03-26 00:00:00	Eng. Saif	
+54	TX-54	ITM-010	1	Draft	Submitted	2026-03-27 00:00:00	Eng. Saif	
+55	TX-55	ITM-010	1	Submitted	Verified	2026-03-28 00:00:00	Eng. Saif	
+56	TX-56	ITM-010	1	Verified	Approved	2026-03-29 00:00:00	Eng. Saif	
+57	TX-57	ITM-011	1	(none)	Draft	2026-03-30 00:00:00	Eng. Saif	
+58	TX-58	ITM-011	1	Draft	Submitted	2026-03-31 00:00:00	Eng. Saif	
+59	TX-59	ITM-011	1	Submitted	Verified	2026-04-01 00:00:00	Eng. Saif	
+60	TX-60	ITM-011	1	Verified	Approved	2026-04-02 00:00:00	Eng. Saif	
+61	TX-61	ITM-012	1	(none)	Draft	2026-04-03 00:00:00	Eng. Saif	
+62	TX-62	ITM-012	1	Draft	Submitted	2026-04-04 00:00:00	Eng. Saif	
+63	TX-63	ITM-012	1	Submitted	Verified	2026-04-05 00:00:00	Eng. Saif	
+64	TX-64	ITM-012	1	Verified	Approved	2026-04-06 00:00:00	Eng. Saif	
+65	TX-65	ITM-012	1	Approved	Superseded	2026-04-07 00:00:00	Eng. Saif	
+66	TX-66	ITM-012	2	(none)	Draft	2026-04-08 00:00:00	Eng. Saif	
+67	TX-67	ITM-012	2	Draft	Submitted	2026-04-09 00:00:00	Eng. Saif	
+68	TX-68	ITM-013	1	(none)	Draft	2026-04-10 00:00:00	Eng. Saif	
+69	TX-69	ITM-013	1	Draft	Submitted	2026-04-11 00:00:00	Eng. Saif	
+70	TX-70	ITM-013	1	Submitted	Verified	2026-04-12 00:00:00	Eng. Saif	
+71	TX-71	ITM-013	1	Verified	Approved	2026-04-13 00:00:00	Eng. Saif	
+72	TX-72	ITM-014	1	(none)	Draft	2026-04-14 00:00:00	Eng. Saif	
+73	TX-73	ITM-014	1	Draft	Submitted	2026-04-15 00:00:00	Eng. Saif	
+74	TX-74	ITM-014	1	Submitted	Verified	2026-04-16 00:00:00	Eng. Saif	
+75	TX-75	ITM-014	1	Verified	Approved	2026-04-17 00:00:00	Eng. Saif	
+76	TX-76	ITM-014	1	Approved	Superseded	2026-04-18 00:00:00	Eng. Saif	
+77	TX-77	ITM-014	2	(none)	Draft	2026-04-19 00:00:00	Eng. Saif	
+78	TX-78	ITM-014	2	Draft	Submitted	2026-04-20 00:00:00	Eng. Saif	
+79	TX-79	ITM-014	2	Submitted	Verified	2026-04-21 00:00:00	Eng. Saif	
+80	TX-80	ITM-014	2	Verified	Approved	2026-04-22 00:00:00	Eng. Saif	
+81	TX-81	ITM-015	1	(none)	Draft	2026-04-23 00:00:00	Eng. Saif	
+82	TX-82	ITM-015	1	Draft	Submitted	2026-04-24 00:00:00	Eng. Saif	
+83	TX-83	ITM-015	1	Submitted	Verified	2026-04-25 00:00:00	Eng. Saif	
+84	TX-84	ITM-015	1	Verified	Approved	2026-04-26 00:00:00	Eng. Saif	
+85	TX-85	ITM-015	1	Approved	Superseded	2026-04-27 00:00:00	Eng. Saif	
+86	TX-86	ITM-015	2	(none)	Draft	2026-04-28 00:00:00	Eng. Saif	
+87	TX-87	ITM-015	2	Draft	Submitted	2026-04-29 00:00:00	Eng. Saif	
+88	TX-88	ITM-015	2	Submitted	Verified	2026-04-30 00:00:00	Eng. Saif	
+89	TX-89	ITM-015	2	Verified	Approved	2026-05-01 00:00:00	Eng. Saif	
+90	TX-90	ITM-016	1	(none)	Draft	2026-05-02 00:00:00	Eng. Saif	
+91	TX-91	ITM-016	1	Draft	Submitted	2026-05-03 00:00:00	Eng. Saif	
+92	TX-92	ITM-017	1	(none)	Draft	2026-05-04 00:00:00	Eng. Saif	
+93	TX-93	ITM-017	1	Draft	Submitted	2026-05-05 00:00:00	Eng. Saif	
+94	TX-94	ITM-017	1	Submitted	Verified	2026-05-06 00:00:00	Eng. Saif	
+95	TX-95	ITM-017	1	Verified	Approved	2026-05-07 00:00:00	Eng. Saif	
+96	TX-96	ITM-018	1	(none)	Draft	2026-05-08 00:00:00	Eng. Saif	
+97	TX-97	ITM-018	1	Draft	Submitted	2026-05-09 00:00:00	Eng. Saif	
+98	TX-98	ITM-018	1	Submitted	Verified	2026-05-10 00:00:00	Eng. Saif	
+99	TX-99	ITM-018	1	Verified	Approved	2026-05-11 00:00:00	Eng. Saif	
+100	TX-100	ITM-018	1	Approved	Superseded	2026-05-12 00:00:00	Eng. Saif	
+101	TX-101	ITM-018	2	(none)	Draft	2026-05-13 00:00:00	Eng. Saif	
+102	TX-102	ITM-018	2	Draft	Submitted	2026-05-14 00:00:00	Eng. Saif	
+103	TX-103	ITM-018	2	Submitted	Verified	2026-05-15 00:00:00	Eng. Saif	
+104	TX-104	ITM-018	2	Verified	Approved	2026-05-16 00:00:00	Eng. Saif	
+105	TX-105	ITM-019	1	(none)	Draft	2026-05-17 00:00:00	Eng. Saif	
+106	TX-106	ITM-019	1	Draft	Submitted	2026-05-18 00:00:00	Eng. Saif	
+107	TX-107	ITM-019	1	Submitted	Verified	2026-05-19 00:00:00	Eng. Saif	
+108	TX-108	ITM-019	1	Verified	Approved	2026-05-20 00:00:00	Eng. Saif	
+109	TX-109	ITM-020	1	(none)	Draft	2026-05-21 00:00:00	Eng. Saif	
+110	TX-110	ITM-020	1	Draft	Submitted	2026-05-22 00:00:00	Eng. Saif	
+111	TX-111	ITM-021	1	(none)	Draft	2026-05-23 00:00:00	Eng. Saif	
+112	TX-112	ITM-021	1	Draft	Submitted	2026-05-24 00:00:00	Eng. Saif	
+113	TX-113	ITM-021	1	Submitted	Verified	2026-05-25 00:00:00	Eng. Saif	
+114	TX-114	ITM-021	1	Verified	Approved	2026-05-26 00:00:00	Eng. Saif	
+115	TX-115	ITM-021	1	Approved	Superseded	2026-05-27 00:00:00	Eng. Saif	
+116	TX-116	ITM-021	2	(none)	Draft	2026-05-28 00:00:00	Eng. Saif	
+117	TX-117	ITM-021	2	Draft	Submitted	2026-05-29 00:00:00	Eng. Saif	
+118	TX-118	ITM-021	2	Submitted	Verified	2026-05-30 00:00:00	Eng. Saif	
+119	TX-119	ITM-021	2	Verified	Approved	2026-05-31 00:00:00	Eng. Saif	
+120	TX-120	ITM-021	2	Approved	Superseded	2026-06-01 00:00:00	Eng. Saif	
+121	TX-121	ITM-021	3	(none)	Draft	2026-06-02 00:00:00	Eng. Saif	
+122	TX-122	ITM-021	3	Draft	Submitted	2026-06-03 00:00:00	Eng. Saif	
+123	TX-123	ITM-021	3	Submitted	Verified	2026-06-04 00:00:00	Eng. Saif	
+124	TX-124	ITM-021	3	Verified	Approved	2026-06-05 00:00:00	Eng. Saif	
+125	TX-125	ITM-022	1	(none)	Draft	2026-06-06 00:00:00	Eng. Saif	
+126	TX-126	ITM-022	1	Draft	Submitted	2026-06-07 00:00:00	Eng. Saif	
+127	TX-127	ITM-022	1	Submitted	Verified	2026-06-08 00:00:00	Eng. Saif	
+128	TX-128	ITM-022	1	Verified	Approved	2026-06-09 00:00:00	Eng. Saif	
+129	TX-129	ITM-023	1	(none)	Draft	2026-06-10 00:00:00	Eng. Saif	
+130	TX-130	ITM-023	1	Draft	Submitted	2026-06-11 00:00:00	Eng. Saif	
+131	TX-131	ITM-023	1	Submitted	Verified	2026-06-12 00:00:00	Eng. Saif	
+132	TX-132	ITM-023	1	Verified	Approved	2026-06-13 00:00:00	Eng. Saif	
+133	TX-133	ITM-024	1	(none)	Draft	2026-06-14 00:00:00	Eng. Saif	
+134	TX-134	ITM-024	1	Draft	Submitted	2026-06-15 00:00:00	Eng. Saif	
+135	TX-135	ITM-024	1	Submitted	Verified	2026-06-16 00:00:00	Eng. Saif	
+136	TX-136	ITM-024	1	Verified	Approved	2026-06-17 00:00:00	Eng. Saif	
+137	TX-137	ITM-024	1	Approved	Superseded	2026-06-18 00:00:00	Eng. Saif	
+138	TX-138	ITM-024	2	(none)	Draft	2026-06-19 00:00:00	Eng. Saif	
+139	TX-139	ITM-024	2	Draft	Submitted	2026-06-20 00:00:00	Eng. Saif	
+140	TX-140	ITM-025	1	(none)	Draft	2026-06-21 00:00:00	Eng. Saif	
+141	TX-141	ITM-025	1	Draft	Submitted	2026-06-22 00:00:00	Eng. Saif	
+142	TX-142	ITM-025	1	Submitted	Verified	2026-06-23 00:00:00	Eng. Saif	
+143	TX-143	ITM-025	1	Verified	Approved	2026-06-24 00:00:00	Eng. Saif	
+144	TX-144	ITM-026	1	(none)	Draft	2026-06-25 00:00:00	Eng. Saif	
+145	TX-145	ITM-026	1	Draft	Submitted	2026-06-26 00:00:00	Eng. Saif	
+146	TX-146	ITM-026	1	Submitted	Verified	2026-06-27 00:00:00	Eng. Saif	
+147	TX-147	ITM-026	1	Verified	Approved	2026-06-28 00:00:00	Eng. Saif	
+148	TX-148	ITM-027	1	(none)	Draft	2026-06-29 00:00:00	Eng. Saif	
+149	TX-149	ITM-027	1	Draft	Submitted	2026-06-30 00:00:00	Eng. Saif	
+150	TX-150	ITM-027	1	Submitted	Verified	2026-07-01 00:00:00	Eng. Saif	
+151	TX-151	ITM-027	1	Verified	Approved	2026-07-02 00:00:00	Eng. Saif	
+152	TX-152	ITM-027	1	Approved	Superseded	2026-07-03 00:00:00	Eng. Saif	
+153	TX-153	ITM-027	2	(none)	Draft	2026-07-04 00:00:00	Eng. Saif	
+154	TX-154	ITM-027	2	Draft	Submitted	2026-07-05 00:00:00	Eng. Saif	
+155	TX-155	ITM-027	2	Submitted	Verified	2026-07-06 00:00:00	Eng. Saif	
+156	TX-156	ITM-027	2	Verified	Approved	2026-07-07 00:00:00	Eng. Saif	
+157	TX-157	ITM-028	1	(none)	Draft	2026-07-08 00:00:00	Eng. Saif	
+158	TX-158	ITM-028	1	Draft	Submitted	2026-07-09 00:00:00	Eng. Saif	
+159	TX-159	ITM-028	1	Submitted	Verified	2026-07-10 00:00:00	Eng. Saif	
+160	TX-160	ITM-028	1	Verified	Approved	2026-07-11 00:00:00	Eng. Saif	
+161	TX-161	ITM-028	1	Approved	Superseded	2026-07-12 00:00:00	Eng. Saif	
+162	TX-162	ITM-028	2	(none)	Draft	2026-07-13 00:00:00	Eng. Saif	
+163	TX-163	ITM-028	2	Draft	Submitted	2026-07-14 00:00:00	Eng. Saif	
+164	TX-164	ITM-029	1	(none)	Draft	2026-07-15 00:00:00	Eng. Saif	
+165	TX-165	ITM-029	1	Draft	Submitted	2026-07-16 00:00:00	Eng. Saif	
+166	TX-166	ITM-029	1	Submitted	Verified	2026-07-17 00:00:00	Eng. Saif	
+167	TX-167	ITM-029	1	Verified	Approved	2026-07-18 00:00:00	Eng. Saif	
+168	TX-168	ITM-030	1	(none)	Draft	2026-07-19 00:00:00	Eng. Saif	
+169	TX-169	ITM-030	1	Draft	Submitted	2026-07-20 00:00:00	Eng. Saif	
+170	TX-170	ITM-030	1	Submitted	Verified	2026-07-21 00:00:00	Eng. Saif	
+171	TX-171	ITM-030	1	Verified	Approved	2026-07-22 00:00:00	Eng. Saif	
+172	TX-172	ITM-030	1	Approved	Superseded	2026-07-23 00:00:00	Eng. Saif	
+173	TX-173	ITM-030	2	(none)	Draft	2026-07-24 00:00:00	Eng. Saif	
+174	TX-174	ITM-030	2	Draft	Submitted	2026-07-25 00:00:00	Eng. Saif	
+175	TX-175	ITM-030	2	Submitted	Verified	2026-07-26 00:00:00	Eng. Saif	
+176	TX-176	ITM-030	2	Verified	Approved	2026-07-27 00:00:00	Eng. Saif	
+177	TX-177	ITM-031	1	(none)	Draft	2026-07-28 00:00:00	Eng. Saif	
+178	TX-178	ITM-031	1	Draft	Submitted	2026-07-29 00:00:00	Eng. Saif	
+179	TX-179	ITM-031	1	Submitted	Verified	2026-07-30 00:00:00	Eng. Saif	
+180	TX-180	ITM-031	1	Verified	Approved	2026-07-31 00:00:00	Eng. Saif	
+181	TX-181	ITM-032	1	(none)	Draft	2026-08-01 00:00:00	Eng. Saif	
+182	TX-182	ITM-032	1	Draft	Submitted	2026-08-02 00:00:00	Eng. Saif	
+183	TX-183	ITM-033	1	(none)	Draft	2026-08-03 00:00:00	Eng. Saif	
+184	TX-184	ITM-033	1	Draft	Submitted	2026-08-04 00:00:00	Eng. Saif	
+185	TX-185	ITM-033	1	Submitted	Verified	2026-08-05 00:00:00	Eng. Saif	
+186	TX-186	ITM-033	1	Verified	Approved	2026-08-06 00:00:00	Eng. Saif	
+187	TX-187	ITM-033	1	Approved	Superseded	2026-08-07 00:00:00	Eng. Saif	
+188	TX-188	ITM-033	2	(none)	Draft	2026-08-08 00:00:00	Eng. Saif	
+189	TX-189	ITM-033	2	Draft	Submitted	2026-08-09 00:00:00	Eng. Saif	
+190	TX-190	ITM-033	2	Submitted	Verified	2026-08-10 00:00:00	Eng. Saif	
+191	TX-191	ITM-033	2	Verified	Approved	2026-08-11 00:00:00	Eng. Saif	
+192	TX-192	ITM-034	1	(none)	Draft	2026-08-12 00:00:00	Eng. Saif	
+193	TX-193	ITM-034	1	Draft	Submitted	2026-08-13 00:00:00	Eng. Saif	
+194	TX-194	ITM-034	1	Submitted	Verified	2026-08-14 00:00:00	Eng. Saif	
+195	TX-195	ITM-034	1	Verified	Approved	2026-08-15 00:00:00	Eng. Saif	
+196	TX-196	ITM-035	1	(none)	Draft	2026-08-16 00:00:00	Eng. Saif	
+197	TX-197	ITM-035	1	Draft	Submitted	2026-08-17 00:00:00	Eng. Saif	
+198	TX-198	ITM-035	1	Submitted	Verified	2026-08-18 00:00:00	Eng. Saif	
+199	TX-199	ITM-035	1	Verified	Approved	2026-08-19 00:00:00	Eng. Saif	
+200	TX-200	ITM-035	1	Approved	Superseded	2026-08-20 00:00:00	Eng. Saif	
+201	TX-201	ITM-035	2	(none)	Draft	2026-08-21 00:00:00	Eng. Saif	
+202	TX-202	ITM-035	2	Draft	Submitted	2026-08-22 00:00:00	Eng. Saif	
+203	TX-203	ITM-035	2	Submitted	Verified	2026-08-23 00:00:00	Eng. Saif	
+204	TX-204	ITM-035	2	Verified	Approved	2026-08-24 00:00:00	Eng. Saif	
+205	TX-205	ITM-036	1	(none)	Draft	2026-08-25 00:00:00	Eng. Saif	
+206	TX-206	ITM-036	1	Draft	Submitted	2026-08-26 00:00:00	Eng. Saif	
+207	TX-207	ITM-036	1	Submitted	Verified	2026-08-27 00:00:00	Eng. Saif	
+208	TX-208	ITM-036	1	Verified	Approved	2026-08-28 00:00:00	Eng. Saif	
+209	TX-209	ITM-036	1	Approved	Superseded	2026-08-29 00:00:00	Eng. Saif	
+210	TX-210	ITM-036	2	(none)	Draft	2026-08-30 00:00:00	Eng. Saif	
+211	TX-211	ITM-036	2	Draft	Submitted	2026-08-31 00:00:00	Eng. Saif	
+212	TX-212	ITM-037	1	(none)	Draft	2026-09-01 00:00:00	Eng. Saif	
+213	TX-213	ITM-037	1	Draft	Submitted	2026-09-02 00:00:00	Eng. Saif	
+214	TX-214	ITM-037	1	Submitted	Verified	2026-09-03 00:00:00	Eng. Saif	
+215	TX-215	ITM-037	1	Verified	Approved	2026-09-04 00:00:00	Eng. Saif	
+216	TX-216	ITM-038	1	(none)	Draft	2026-09-05 00:00:00	Eng. Saif	
+217	TX-217	ITM-038	1	Draft	Submitted	2026-09-06 00:00:00	Eng. Saif	
+218	TX-218	ITM-038	1	Submitted	Verified	2026-09-07 00:00:00	Eng. Saif	
+219	TX-219	ITM-038	1	Verified	Approved	2026-09-08 00:00:00	Eng. Saif	
+220	TX-220	ITM-039	1	(none)	Draft	2026-09-09 00:00:00	Eng. Saif	
+221	TX-221	ITM-039	1	Draft	Submitted	2026-09-10 00:00:00	Eng. Saif	
+222	TX-222	ITM-039	1	Submitted	Verified	2026-09-11 00:00:00	Eng. Saif	
+223	TX-223	ITM-039	1	Verified	Approved	2026-09-12 00:00:00	Eng. Saif	
+224	TX-224	ITM-039	1	Approved	Superseded	2026-09-13 00:00:00	Eng. Saif	
+225	TX-225	ITM-039	2	(none)	Draft	2026-09-14 00:00:00	Eng. Saif	
+226	TX-226	ITM-039	2	Draft	Submitted	2026-09-15 00:00:00	Eng. Saif	
+227	TX-227	ITM-039	2	Submitted	Verified	2026-09-16 00:00:00	Eng. Saif	
+228	TX-228	ITM-039	2	Verified	Approved	2026-09-17 00:00:00	Eng. Saif	
+229	TX-229	ITM-040	1	(none)	Draft	2026-09-18 00:00:00	Eng. Saif	
+230	TX-230	ITM-040	1	Draft	Submitted	2026-09-19 00:00:00	Eng. Saif	
+231	TX-231	ITM-900	1	(none)	Draft	2026-03-02 00:00:00	Eng. Saif	
+
+=== SHEET: Transaction_Attempts ===
+Attempt_ID	Transaction_ID	Step	Outcome	Reason	Timestamp
+ATT-001	TX-1	Commit event	Committed		2026-02-02 00:00:00
+ATT-002	TX-2	Commit event	Committed		2026-02-03 00:00:00
+ATT-003	TX-3	Commit event	Committed		2026-02-04 00:00:00
+ATT-004	TX-4	Commit event	Committed		2026-02-05 00:00:00
+ATT-005	TX-5	Commit event	Committed		2026-02-06 00:00:00
+ATT-006	TX-6	Commit event	Committed		2026-02-07 00:00:00
+ATT-007	TX-7	Commit event	Committed		2026-02-08 00:00:00
+ATT-008	TX-8	Commit event	Committed		2026-02-09 00:00:00
+ATT-009	TX-9	Commit event	Committed		2026-02-10 00:00:00
+ATT-010	TX-10	Commit event	Committed		2026-02-11 00:00:00
+ATT-011	TX-11	Commit event	Committed		2026-02-12 00:00:00
+ATT-012	TX-12	Commit event	Committed		2026-02-13 00:00:00
+ATT-013	TX-13	Commit event	Committed		2026-02-14 00:00:00
+ATT-014	TX-14	Commit event	Committed		2026-02-15 00:00:00
+ATT-015	TX-15	Commit event	Committed		2026-02-16 00:00:00
+ATT-016	TX-16	Commit event	Committed		2026-02-17 00:00:00
+ATT-017	TX-17	Commit event	Committed		2026-02-18 00:00:00
+ATT-018	TX-18	Commit event	Committed		2026-02-19 00:00:00
+ATT-019	TX-19	Commit event	Committed		2026-02-20 00:00:00
+ATT-020	TX-20	Commit event	Committed		2026-02-21 00:00:00
+ATT-021	TX-21	Commit event	Committed		2026-02-22 00:00:00
+ATT-022	TX-22	Commit event	Committed		2026-02-23 00:00:00
+ATT-023	TX-23	Commit event	Committed		2026-02-24 00:00:00
+ATT-024	TX-24	Commit event	Committed		2026-02-25 00:00:00
+ATT-025	TX-25	Commit event	Committed		2026-02-26 00:00:00
+ATT-026	TX-26	Commit event	Committed		2026-02-27 00:00:00
+ATT-027	TX-27	Commit event	Committed		2026-02-28 00:00:00
+ATT-028	TX-28	Commit event	Committed		2026-03-01 00:00:00
+ATT-029	TX-29	Commit event	Committed		2026-03-02 00:00:00
+ATT-030	TX-30	Commit event	Committed		2026-03-03 00:00:00
+ATT-031	TX-31	Commit event	Committed		2026-03-04 00:00:00
+ATT-032	TX-32	Commit event	Committed		2026-03-05 00:00:00
+ATT-033	TX-33	Commit event	Committed		2026-03-06 00:00:00
+ATT-034	TX-34	Commit event	Committed		2026-03-07 00:00:00
+ATT-035	TX-35	Commit event	Committed		2026-03-08 00:00:00
+ATT-036	TX-36	Commit event	Committed		2026-03-09 00:00:00
+ATT-037	TX-37	Commit event	Committed		2026-03-10 00:00:00
+ATT-038	TX-38	Commit event	Committed		2026-03-11 00:00:00
+ATT-039	TX-39	Commit event	Committed		2026-03-12 00:00:00
+ATT-040	TX-40	Commit event	Committed		2026-03-13 00:00:00
+ATT-041	TX-41	Commit event	Committed		2026-03-14 00:00:00
+ATT-042	TX-42	Commit event	Committed		2026-03-15 00:00:00
+ATT-043	TX-43	Commit event	Committed		2026-03-16 00:00:00
+ATT-044	TX-44	Commit event	Committed		2026-03-17 00:00:00
+ATT-045	TX-45	Commit event	Committed		2026-03-18 00:00:00
+ATT-046	TX-46	Commit event	Committed		2026-03-19 00:00:00
+ATT-047	TX-47	Commit event	Committed		2026-03-20 00:00:00
+ATT-048	TX-48	Commit event	Committed		2026-03-21 00:00:00
+ATT-049	TX-49	Commit event	Committed		2026-03-22 00:00:00
+ATT-050	TX-50	Commit event	Committed		2026-03-23 00:00:00
+ATT-051	TX-51	Commit event	Committed		2026-03-24 00:00:00
+ATT-052	TX-52	Commit event	Committed		2026-03-25 00:00:00
+ATT-053	TX-53	Commit event	Committed		2026-03-26 00:00:00
+ATT-054	TX-54	Commit event	Committed		2026-03-27 00:00:00
+ATT-055	TX-55	Commit event	Committed		2026-03-28 00:00:00
+ATT-056	TX-56	Commit event	Committed		2026-03-29 00:00:00
+ATT-057	TX-57	Commit event	Committed		2026-03-30 00:00:00
+ATT-058	TX-58	Commit event	Committed		2026-03-31 00:00:00
+ATT-059	TX-59	Commit event	Committed		2026-04-01 00:00:00
+ATT-060	TX-60	Commit event	Committed		2026-04-02 00:00:00
+ATT-061	TX-61	Commit event	Committed		2026-04-03 00:00:00
+ATT-062	TX-62	Commit event	Committed		2026-04-04 00:00:00
+ATT-063	TX-63	Commit event	Committed		2026-04-05 00:00:00
+ATT-064	TX-64	Commit event	Committed		2026-04-06 00:00:00
+ATT-065	TX-65	Commit event	Committed		2026-04-07 00:00:00
+ATT-066	TX-66	Commit event	Committed		2026-04-08 00:00:00
+ATT-067	TX-67	Commit event	Committed		2026-04-09 00:00:00
+ATT-068	TX-68	Commit event	Committed		2026-04-10 00:00:00
+ATT-069	TX-69	Commit event	Committed		2026-04-11 00:00:00
+ATT-070	TX-70	Commit event	Committed		2026-04-12 00:00:00
+ATT-071	TX-71	Commit event	Committed		2026-04-13 00:00:00
+ATT-072	TX-72	Commit event	Committed		2026-04-14 00:00:00
+ATT-073	TX-73	Commit event	Committed		2026-04-15 00:00:00
+ATT-074	TX-74	Commit event	Committed		2026-04-16 00:00:00
+ATT-075	TX-75	Commit event	Committed		2026-04-17 00:00:00
+ATT-076	TX-76	Commit event	Committed		2026-04-18 00:00:00
+ATT-077	TX-77	Commit event	Committed		2026-04-19 00:00:00
+ATT-078	TX-78	Commit event	Committed		2026-04-20 00:00:00
+ATT-079	TX-79	Commit event	Committed		2026-04-21 00:00:00
+ATT-080	TX-80	Commit event	Committed		2026-04-22 00:00:00
+ATT-081	TX-81	Commit event	Committed		2026-04-23 00:00:00
+ATT-082	TX-82	Commit event	Committed		2026-04-24 00:00:00
+ATT-083	TX-83	Commit event	Committed		2026-04-25 00:00:00
+ATT-084	TX-84	Commit event	Committed		2026-04-26 00:00:00
+ATT-085	TX-85	Commit event	Committed		2026-04-27 00:00:00
+ATT-086	TX-86	Commit event	Committed		2026-04-28 00:00:00
+ATT-087	TX-87	Commit event	Committed		2026-04-29 00:00:00
+ATT-088	TX-88	Commit event	Committed		2026-04-30 00:00:00
+ATT-089	TX-89	Commit event	Committed		2026-05-01 00:00:00
+ATT-090	TX-90	Commit event	Committed		2026-05-02 00:00:00
+ATT-091	TX-91	Commit event	Committed		2026-05-03 00:00:00
+ATT-092	TX-92	Commit event	Committed		2026-05-04 00:00:00
+ATT-093	TX-93	Commit event	Committed		2026-05-05 00:00:00
+ATT-094	TX-94	Commit event	Committed		2026-05-06 00:00:00
+ATT-095	TX-95	Commit event	Committed		2026-05-07 00:00:00
+ATT-096	TX-96	Commit event	Committed		2026-05-08 00:00:00
+ATT-097	TX-97	Commit event	Committed		2026-05-09 00:00:00
+ATT-098	TX-98	Commit event	Committed		2026-05-10 00:00:00
+ATT-099	TX-99	Commit event	Committed		2026-05-11 00:00:00
+ATT-100	TX-100	Commit event	Committed		2026-05-12 00:00:00
+ATT-101	TX-101	Commit event	Committed		2026-05-13 00:00:00
+ATT-102	TX-102	Commit event	Committed		2026-05-14 00:00:00
+ATT-103	TX-103	Commit event	Committed		2026-05-15 00:00:00
+ATT-104	TX-104	Commit event	Committed		2026-05-16 00:00:00
+ATT-105	TX-105	Commit event	Committed		2026-05-17 00:00:00
+ATT-106	TX-106	Commit event	Committed		2026-05-18 00:00:00
+ATT-107	TX-107	Commit event	Committed		2026-05-19 00:00:00
+ATT-108	TX-108	Commit event	Committed		2026-05-20 00:00:00
+ATT-109	TX-109	Commit event	Committed		2026-05-21 00:00:00
+ATT-110	TX-110	Commit event	Committed		2026-05-22 00:00:00
+ATT-111	TX-111	Commit event	Committed		2026-05-23 00:00:00
+ATT-112	TX-112	Commit event	Committed		2026-05-24 00:00:00
+ATT-113	TX-113	Commit event	Committed		2026-05-25 00:00:00
+ATT-114	TX-114	Commit event	Committed		2026-05-26 00:00:00
+ATT-115	TX-115	Commit event	Committed		2026-05-27 00:00:00
+ATT-116	TX-116	Commit event	Committed		2026-05-28 00:00:00
+ATT-117	TX-117	Commit event	Committed		2026-05-29 00:00:00
+ATT-118	TX-118	Commit event	Committed		2026-05-30 00:00:00
+ATT-119	TX-119	Commit event	Committed		2026-05-31 00:00:00
+ATT-120	TX-120	Commit event	Committed		2026-06-01 00:00:00
+ATT-121	TX-121	Commit event	Committed		2026-06-02 00:00:00
+ATT-122	TX-122	Commit event	Committed		2026-06-03 00:00:00
+ATT-123	TX-123	Commit event	Committed		2026-06-04 00:00:00
+ATT-124	TX-124	Commit event	Committed		2026-06-05 00:00:00
+ATT-125	TX-125	Commit event	Committed		2026-06-06 00:00:00
+ATT-126	TX-126	Commit event	Committed		2026-06-07 00:00:00
+ATT-127	TX-127	Commit event	Committed		2026-06-08 00:00:00
+ATT-128	TX-128	Commit event	Committed		2026-06-09 00:00:00
+ATT-129	TX-129	Commit event	Committed		2026-06-10 00:00:00
+ATT-130	TX-130	Commit event	Committed		2026-06-11 00:00:00
+ATT-131	TX-131	Commit event	Committed		2026-06-12 00:00:00
+ATT-132	TX-132	Commit event	Committed		2026-06-13 00:00:00
+ATT-133	TX-133	Commit event	Committed		2026-06-14 00:00:00
+ATT-134	TX-134	Commit event	Committed		2026-06-15 00:00:00
+ATT-135	TX-135	Commit event	Committed		2026-06-16 00:00:00
+ATT-136	TX-136	Commit event	Committed		2026-06-17 00:00:00
+ATT-137	TX-137	Commit event	Committed		2026-06-18 00:00:00
+ATT-138	TX-138	Commit event	Committed		2026-06-19 00:00:00
+ATT-139	TX-139	Commit event	Committed		2026-06-20 00:00:00
+ATT-140	TX-140	Commit event	Committed		2026-06-21 00:00:00
+ATT-141	TX-141	Commit event	Committed		2026-06-22 00:00:00
+ATT-142	TX-142	Commit event	Committed		2026-06-23 00:00:00
+ATT-143	TX-143	Commit event	Committed		2026-06-24 00:00:00
+ATT-144	TX-144	Commit event	Committed		2026-06-25 00:00:00
+ATT-145	TX-145	Commit event	Committed		2026-06-26 00:00:00
+ATT-146	TX-146	Commit event	Committed		2026-06-27 00:00:00
+ATT-147	TX-147	Commit event	Committed		2026-06-28 00:00:00
+ATT-148	TX-148	Commit event	Committed		2026-06-29 00:00:00
+ATT-149	TX-149	Commit event	Committed		2026-06-30 00:00:00
+ATT-150	TX-150	Commit event	Committed		2026-07-01 00:00:00
+ATT-151	TX-151	Commit event	Committed		2026-07-02 00:00:00
+ATT-152	TX-152	Commit event	Committed		2026-07-03 00:00:00
+ATT-153	TX-153	Commit event	Committed		2026-07-04 00:00:00
+ATT-154	TX-154	Commit event	Committed		2026-07-05 00:00:00
+ATT-155	TX-155	Commit event	Committed		2026-07-06 00:00:00
+ATT-156	TX-156	Commit event	Committed		2026-07-07 00:00:00
+ATT-157	TX-157	Commit event	Committed		2026-07-08 00:00:00
+ATT-158	TX-158	Commit event	Committed		2026-07-09 00:00:00
+ATT-159	TX-159	Commit event	Committed		2026-07-10 00:00:00
+ATT-160	TX-160	Commit event	Committed		2026-07-11 00:00:00
+ATT-161	TX-161	Commit event	Committed		2026-07-12 00:00:00
+ATT-162	TX-162	Commit event	Committed		2026-07-13 00:00:00
+ATT-163	TX-163	Commit event	Committed		2026-07-14 00:00:00
+ATT-164	TX-164	Commit event	Committed		2026-07-15 00:00:00
+ATT-165	TX-165	Commit event	Committed		2026-07-16 00:00:00
+ATT-166	TX-166	Commit event	Committed		2026-07-17 00:00:00
+ATT-167	TX-167	Commit event	Committed		2026-07-18 00:00:00
+ATT-168	TX-168	Commit event	Committed		2026-07-19 00:00:00
+ATT-169	TX-169	Commit event	Committed		2026-07-20 00:00:00
+ATT-170	TX-170	Commit event	Committed		2026-07-21 00:00:00
+ATT-171	TX-171	Commit event	Committed		2026-07-22 00:00:00
+ATT-172	TX-172	Commit event	Committed		2026-07-23 00:00:00
+ATT-173	TX-173	Commit event	Committed		2026-07-24 00:00:00
+ATT-174	TX-174	Commit event	Committed		2026-07-25 00:00:00
+ATT-175	TX-175	Commit event	Committed		2026-07-26 00:00:00
+ATT-176	TX-176	Commit event	Committed		2026-07-27 00:00:00
+ATT-177	TX-177	Commit event	Committed		2026-07-28 00:00:00
+ATT-178	TX-178	Commit event	Committed		2026-07-29 00:00:00
+ATT-179	TX-179	Commit event	Committed		2026-07-30 00:00:00
+ATT-180	TX-180	Commit event	Committed		2026-07-31 00:00:00
+ATT-181	TX-181	Commit event	Committed		2026-08-01 00:00:00
+ATT-182	TX-182	Commit event	Committed		2026-08-02 00:00:00
+ATT-183	TX-183	Commit event	Committed		2026-08-03 00:00:00
+ATT-184	TX-184	Commit event	Committed		2026-08-04 00:00:00
+ATT-185	TX-185	Commit event	Committed		2026-08-05 00:00:00
+ATT-186	TX-186	Commit event	Committed		2026-08-06 00:00:00
+ATT-187	TX-187	Commit event	Committed		2026-08-07 00:00:00
+ATT-188	TX-188	Commit event	Committed		2026-08-08 00:00:00
+ATT-189	TX-189	Commit event	Committed		2026-08-09 00:00:00
+ATT-190	TX-190	Commit event	Committed		2026-08-10 00:00:00
+ATT-191	TX-191	Commit event	Committed		2026-08-11 00:00:00
+ATT-192	TX-192	Commit event	Committed		2026-08-12 00:00:00
+ATT-193	TX-193	Commit event	Committed		2026-08-13 00:00:00
+ATT-194	TX-194	Commit event	Committed		2026-08-14 00:00:00
+ATT-195	TX-195	Commit event	Committed		2026-08-15 00:00:00
+ATT-196	TX-196	Commit event	Committed		2026-08-16 00:00:00
+ATT-197	TX-197	Commit event	Committed		2026-08-17 00:00:00
+ATT-198	TX-198	Commit event	Committed		2026-08-18 00:00:00
+ATT-199	TX-199	Commit event	Committed		2026-08-19 00:00:00
+ATT-200	TX-200	Commit event	Committed		2026-08-20 00:00:00
+ATT-201	TX-201	Commit event	Committed		2026-08-21 00:00:00
+ATT-202	TX-202	Commit event	Committed		2026-08-22 00:00:00
+ATT-203	TX-203	Commit event	Committed		2026-08-23 00:00:00
+ATT-204	TX-204	Commit event	Committed		2026-08-24 00:00:00
+ATT-205	TX-205	Commit event	Committed		2026-08-25 00:00:00
+ATT-206	TX-206	Commit event	Committed		2026-08-26 00:00:00
+ATT-207	TX-207	Commit event	Committed		2026-08-27 00:00:00
+ATT-208	TX-208	Commit event	Committed		2026-08-28 00:00:00
+ATT-209	TX-209	Commit event	Committed		2026-08-29 00:00:00
+ATT-210	TX-210	Commit event	Committed		2026-08-30 00:00:00
+ATT-211	TX-211	Commit event	Committed		2026-08-31 00:00:00
+ATT-212	TX-212	Commit event	Committed		2026-09-01 00:00:00
+ATT-213	TX-213	Commit event	Committed		2026-09-02 00:00:00
+ATT-214	TX-214	Commit event	Committed		2026-09-03 00:00:00
+ATT-215	TX-215	Commit event	Committed		2026-09-04 00:00:00
+ATT-216	TX-216	Commit event	Committed		2026-09-05 00:00:00
+ATT-217	TX-217	Commit event	Committed		2026-09-06 00:00:00
+ATT-218	TX-218	Commit event	Committed		2026-09-07 00:00:00
+ATT-219	TX-219	Commit event	Committed		2026-09-08 00:00:00
+ATT-220	TX-220	Commit event	Committed		2026-09-09 00:00:00
+ATT-221	TX-221	Commit event	Committed		2026-09-10 00:00:00
+ATT-222	TX-222	Commit event	Committed		2026-09-11 00:00:00
+ATT-223	TX-223	Commit event	Committed		2026-09-12 00:00:00
+ATT-224	TX-224	Commit event	Committed		2026-09-13 00:00:00
+ATT-225	TX-225	Commit event	Committed		2026-09-14 00:00:00
+ATT-226	TX-226	Commit event	Committed		2026-09-15 00:00:00
+ATT-227	TX-227	Commit event	Committed		2026-09-16 00:00:00
+ATT-228	TX-228	Commit event	Committed		2026-09-17 00:00:00
+ATT-229	TX-229	Commit event	Committed		2026-09-18 00:00:00
+ATT-230	TX-230	Commit event	Committed		2026-09-19 00:00:00
+ATT-231	TX-231	Commit event	Committed		2026-03-02 00:00:00
+ATT-232	TX-DEMO-FAIL	Approval/supersession	Rolled_Back	Demonstration: validation failure, no history events appended	2026-03-03 00:00:00
+
+=== SHEET: Current_View ===
+Item_ID	Approved_Revision	Approved_Amount	Pending_Revision	Pending_Count	Pending_Amount_Item
+ITM-001	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A2)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A2,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E2=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A2)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A2,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A2,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-002	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A3)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A3,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E3=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A3)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A3,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A3,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-003	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A4)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A4,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E4=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A4)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A4,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A4,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-004	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A5)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A5,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E5=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A5)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A5,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A5,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-005	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A6)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A6,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E6=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A6)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A6,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A6,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-006	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A7)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A7,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E7=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A7)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A7,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A7,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-007	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A8)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A8,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E8=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A8)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A8,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A8,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-008	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A9)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A9,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E9=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A9)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A9,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A9,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-009	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A10)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A10,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E10=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A10)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A10,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A10,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-010	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A11)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A11,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E11=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A11)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A11,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A11,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-011	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A12)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A12,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E12=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A12)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A12,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A12,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-012	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A13)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A13,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E13=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A13)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A13,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A13,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-013	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A14)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A14,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E14=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A14)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A14,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A14,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-014	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A15)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A15,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E15=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A15)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A15,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A15,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-015	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A16)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A16,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E16=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A16)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A16,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A16,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-016	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A17)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A17,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E17=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A17)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A17,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A17,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-017	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A18)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A18,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E18=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A18)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A18,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A18,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-018	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A19)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A19,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E19=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A19)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A19,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A19,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-019	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A20)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A20,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E20=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A20)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A20,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A20,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-020	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A21)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A21,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E21=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A21)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A21,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A21,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-021	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A22)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A22,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E22=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A22)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A22,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A22,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-022	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A23)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A23,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E23=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A23)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A23,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A23,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-023	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A24)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A24,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E24=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A24)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A24,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A24,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-024	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A25)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A25,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E25=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A25)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A25,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A25,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-025	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A26)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A26,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E26=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A26)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A26,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A26,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-026	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A27)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A27,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E27=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A27)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A27,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A27,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-027	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A28)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A28,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E28=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A28)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A28,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A28,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-028	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A29)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A29,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E29=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A29)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A29,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A29,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-029	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A30)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A30,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E30=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A30)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A30,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A30,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-030	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A31)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A31,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E31=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A31)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A31,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A31,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-031	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A32)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A32,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E32=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A32)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A32,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A32,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-032	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A33)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A33,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E33=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A33)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A33,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A33,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-033	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A34)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A34,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E34=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A34)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A34,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A34,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-034	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A35)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A35,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E35=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A35)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A35,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A35,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-035	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A36)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A36,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E36=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A36)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A36,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A36,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-036	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A37)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A37,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E37=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A37)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A37,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A37,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-037	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A38)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A38,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E38=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A38)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A38,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A38,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-038	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A39)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A39,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E39=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A39)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A39,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A39,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-039	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A40)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A40,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E40=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A40)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A40,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A40,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-040	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A41)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A41,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E41=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A41)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A41,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A41,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-900	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A42)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A42,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E42=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A42)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A42,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A42,Measurement_Register!$L$2:$L$61,"Pending") => None
+ITM-901	=IFERROR(SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A43)*(Measurement_Register!$L$2:$L$61="Current")*Measurement_Register!$B$2:$B$61)),"") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A43,Measurement_Register!$L$2:$L$61,"Current") => None	=IF(E43=0,"",SUMPRODUCT(MAX((Measurement_Register!$A$2:$A$61=A43)*(Measurement_Register!$L$2:$L$61="Pending")*Measurement_Register!$B$2:$B$61))) => None	=COUNTIFS(Measurement_Register!$A$2:$A$61,A43,Measurement_Register!$L$2:$L$61,"Pending") => None	=SUMIFS(Measurement_Register!$H$2:$H$61,Measurement_Register!$A$2:$A$61,A43,Measurement_Register!$L$2:$L$61,"Pending") => None
+
+=== SHEET: QA_Summary ===
+Metric	Value
+Register_Count	=COUNTA(Measurement_Register!A2:A61) => None
+Current_Count	=COUNTIF(Measurement_Register!L2:L61,"Current") => None
+Current_Amount	=SUMIF(Measurement_Register!L2:L61,"Current",Measurement_Register!H2:H61) => None
+Historical_Count	=COUNTIF(Measurement_Register!L2:L61,"Historical") => None
+Historical_Amount	=SUMIF(Measurement_Register!L2:L61,"Historical",Measurement_Register!H2:H61) => None
+Pending_Count	=COUNTIF(Measurement_Register!L2:L61,"Pending") => None
+Pending_Amount	=SUMIF(Measurement_Register!L2:L61,"Pending",Measurement_Register!H2:H61) => None
+Rejected_Count	=COUNTIF(Measurement_Register!L2:L61,"Rejected") => None
+Rejected_Amount	=SUMIF(Measurement_Register!L2:L61,"Rejected",Measurement_Register!H2:H61) => None
+Invalid_Count	=COUNTIF(Measurement_Register!L2:L61,"Invalid") => None
+Invalid_Amount	=SUMIF(Measurement_Register!L2:L61,"Invalid",Measurement_Register!H2:H61) => None
+Integrity_Hold_Count	=COUNTIF(Measurement_Register!L2:L61,"Integrity_Hold") => None
+Integrity_Hold_Amount	=SUMIF(Measurement_Register!L2:L61,"Integrity_Hold",Measurement_Register!H2:H61) => None
+Count_Difference	=B2-(B3+B5+B7+B9+B11+B13) => None
+Register_Numeric_Total	=SUM(Measurement_Register!H2:H61) => None
+Monetary_Difference	=B15-(B4+B6+B8+B10+B12+B14) => None
+Capacity_Register	600
+Capacity_History	1200
+Capacity_Current_View	400
+Capacity_Exceptions	=IF(OR(B2>600,B25>1200,COUNTA(Current_View!A2:A500)>400,COUNTA(Exceptions!A2:A500)>400,B24>600),"INCOMPLETE AUDIT — capacity exceeded (continuation blocked)","Within supported capacity") => None
+Blank_Amount_Count	=COUNTBLANK(Measurement_Register!H2:H61) => None
+NonNumeric_Amount_Count	=SUMPRODUCT(--(Measurement_Register!H2:H61<>""),--NOT(ISNUMBER(Measurement_Register!H2:H61))) => None
+Attempts_Count	=COUNTA(Transaction_Attempts!A2:A233) => None
+History_Count	=COUNTA(Stage_History!A2:A232) => None
+
+=== SHEET: Exceptions ===
+Ref	Category	Detail
+ITM-900|1	Financially invalid	Negative amount
+ITM-901|1	Missing initial event	No Draft event
+ITM-901|1	Missing initial event	Classified Invalid; excluded from totals; correction proposed only
+
+=== SHEET: Change_Log ===
+Ref	Proposed_Action	Status
+ITM-900|1	Review negative amount	Proposed — pending owner approval
+ITM-901|1	Add initial Draft event via compensating entry	Proposed — pending owner approval
+
+=== SHEET: Test_Log ===
+Test	Expected	Observed	Evidence_File
+T1	Per plan v4 + addenda	NOT EXECUTED	
+T2	Per plan v4 + addenda	NOT EXECUTED	
+T3	Per plan v4 + addenda	NOT EXECUTED	
+T4	Per plan v4 + addenda	NOT EXECUTED	
+T5	Per plan v4 + addenda	NOT EXECUTED	
+T6	Per plan v4 + addenda	NOT EXECUTED	
+T7	Per plan v4 + addenda	NOT EXECUTED	
+T8	Per plan v4 + addenda	NOT EXECUTED	
+T9	Per plan v4 + addenda	NOT EXECUTED	
+T10	Per plan v4 + addenda	NOT EXECUTED	
+T11	Per plan v4 + addenda	NOT EXECUTED	
+T12	Per plan v4 + addenda	NOT EXECUTED	
+T13	Per plan v4 + addenda	NOT EXECUTED	
+T14	Per plan v4 + addenda	NOT EXECUTED	
+T15	Per plan v4 + addenda	NOT EXECUTED	
+T16	Per plan v4 + addenda	NOT EXECUTED	
+T17	Per plan v4 + addenda	NOT EXECUTED	
+T18	Per plan v4 + addenda	NOT EXECUTED	
+T19	Per plan v4 + addenda	NOT EXECUTED	
+T20	Per plan v4 + addenda	NOT EXECUTED	
+T21	Per plan v4 + addenda	NOT EXECUTED	
+T22	Per plan v4 + addenda	NOT EXECUTED	
+T23	Per plan v4 + addenda	NOT EXECUTED	
+
+=== SHEET: Canonical_Mapping ===
+Original_Event_Ref	Canonical_Sequence	Reason	Evidence_Ref
+None required in baseline		No duplicate/missing Event_Sequence in synthetic baseline; mapping created only when recovery required (DEF-C18)	
