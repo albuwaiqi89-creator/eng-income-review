@@ -21,3 +21,12 @@ STAGE C CORRECTION LOG (formal tests T1-T23 NOT EXECUTED)
 7. ITM-901 missing initial event: classified Invalid, in Exceptions, corrective
    action in Change_Log as Proposed — pending owner approval only.
 No technical acceptance claimed. Stage A/B unchanged.
+
+DEF-C21 — TX-231 date inconsistency: root cause verified. Events TX-1..TX-230
+follow generation rule Event_Date = 2026-02-01 + Event_Sequence days
+(TX-230 = 2026-09-19, matches). TX-231 (ITM-900 initial Draft, defect seed)
+had a hardcoded date 2026-03-02. Corrected in Stage-C-Measurement-FINAL.xlsx
+to 2026-09-20 per the same rule; attempt timestamp aligned; note recorded on
+the event row. Original CORRECTED file preserved unchanged. No effect on
+Event_Sequence, Canonical_Mapping, classification, or reconciliations
+(date is informational; sequence governs).
